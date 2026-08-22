@@ -3,7 +3,17 @@
 > 基于 Vue 3 + Spring Boot 3 + PostgreSQL + pgvector + DeepSeek / 百炼大模型的 AI 自适应闯关答题学习工具。像素风 UI、AI 出题、RAG 知识库出题、闯关复盘报告、经验值累计、自定义头像一条龙。**已内置多用户数据隔离 + 文件分桶存储，开箱即用支持多人部署。**
 
 
-![像素风格截图占位](https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Mobile%20app%20screenshot%20mockup%20in%20pixel%20art%20style%3A%20quiz%20game%20home%20page%20with%204%20colorful%20topic%20tags%20per%20row%2C%20dark%20retro%20game%20background%2C%208-bit%20font&image_size=landscape_16_9)
+---
+
+## 📱 页面预览（4 张核心页）
+
+| 首页（出题区 + 闯关历史） | 我的页（资料 + 经验值 + 历史） |
+| --- | --- |
+| ![首页](docs/screenshots/1-home.png) | ![我的页](docs/screenshots/2-profile.png) |
+
+| 知识库页（上传文档 + RAG） | 复盘报告页（正确率 + 薄弱点） |
+| --- | --- |
+| ![知识库页](docs/screenshots/3-knowledge.png) | ![复盘报告页](docs/screenshots/4-report.png) |
 
 ---
 
@@ -149,7 +159,6 @@ zayne-ai-learn/
 │   ├── 技术方案设计.md                     # 架构、出题流水线、RAG 工作流、判分口径详解
 │   ├── 数据库表结构.md                     # 6 张业务表字段 + 索引 + pgvector 向量表 + 重置数据库方法
 │   ├── 数据库变更日志.md                   # Flyway 迁移说明 + 合作开发改表 SOP + 多用户隔离 V3 变更记录
-│   ├── 多用户隔离与文件存储方案.md          # ★ 重点：三层防护（接口+DB RLS+分桶）、秒传、清理机制、越权 6 处修复全览
 │   └── 部署 FAQ.md                         # 10 条常见坑 + 定位方法（新手必读）
 │
 └── .gitignore                            # 根目录一个就够（已合并前后端规则 + 忽略 .env / data/uploads / IDE 配置）
@@ -366,7 +375,7 @@ OK！控制台看到 `Successfully applied 2 migrations` → 数据库自动升�
 - `FileCleanupJob` 每天凌晨 3 点自动清理 7 天前的孤儿文件（用户换头像后的旧头像、删除文档残留的 chunks）
 - RAG 向量检索强制加 `user_id + doc_id` metadata 过滤（99% 多用户 RAG 项目会漏的隐私泄露点）
 
-**完整方案文档**：[docs/多用户隔离与文件存储方案.md](file:///d:/Zayne_Ai_Learn/zayne-ai-learn/docs/多用户隔离与文件存储方案.md)（含 9 个风险点盘点 + 6 处越权修复代码索引 + 数据库 V3 migration 全览）
+**完整方案说明见**：[docs/数据库表结构.md 第三节「多用户安全机制」](file:///d:/Zayne_Ai_Learn/zayne-ai-learn/docs/数据库表结构.md#三多用户安全机制v3-新增)
 
 ---
 
