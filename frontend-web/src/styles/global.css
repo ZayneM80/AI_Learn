@@ -1,0 +1,262 @@
+/* ================================================================
+ * 全局样式：现代简约风格
+ * ================================================================ */
+
+/* 字体 */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* 主题变量 */
+:root {
+  /* 主题色 */
+  --primary: #07c160;
+  --primary-hover: #06ad56;
+  --primary-light: rgba(7, 193, 96, 0.1);
+  --primary-dark: #005225;
+
+  /* 中性色 */
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --surface-variant: #edeef0;
+  --border: #e1e2e4;
+  --border-strong: #bbcbba;
+
+  /* 文字 */
+  --text: #191c1e;
+  --text-secondary: #3d4a3d;
+  --text-muted: #6c7b6c;
+
+  /* 功能色 */
+  --success: #45e17c;
+  --warning: #f7be36;
+  --danger: #ba1a1a;
+  --info: #4365fb;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+
+  /* Vant 主题覆写 */
+  --van-primary-color: var(--primary);
+  --van-success-color: var(--success);
+  --van-warning-color: var(--warning);
+  --van-danger-color: var(--danger);
+  --van-text-color: var(--text);
+  --van-text-color-2: var(--text-muted);
+  --van-background: var(--bg);
+  --van-background-2: var(--surface);
+  --van-background-3: var(--surface-variant);
+  --van-active-color: var(--surface-variant);
+  --van-border-color: var(--border);
+  --van-border-width: 1px;
+  --van-border-radius: var(--radius-sm);
+  --van-border-radius-sm: var(--radius-sm);
+  --van-border-radius-md: var(--radius-sm);
+  --van-border-radius-lg: var(--radius-md);
+  --van-border-radius-max: var(--radius-full);
+  --van-padding-base: 12px;
+  --van-padding-sm: 8px;
+  --van-padding-md: 16px;
+  --van-padding-lg: 24px;
+
+  /* 按钮 */
+  --van-button-primary-background: var(--primary);
+  --van-button-primary-color: #ffffff;
+  --van-button-primary-border-color: var(--primary);
+  --van-button-default-background: var(--surface);
+  --van-button-default-color: var(--text);
+  --van-button-default-border-color: var(--border);
+
+  /* Cell / Field */
+  --van-cell-background: var(--surface);
+  --van-cell-group-background: var(--surface);
+  --van-cell-border-color: var(--border);
+  --van-field-input-text-color: var(--text);
+  --van-field-error-message-color: var(--danger);
+
+  /* Radio / Checkbox */
+  --van-checkbox-size: 20px;
+  --van-checkbox-border-color: var(--border-strong);
+  --van-checkbox-checked-icon-color: #ffffff;
+  --van-checkbox-checked-background: var(--primary);
+  --van-radio-size: 20px;
+  --van-radio-border-color: var(--border-strong);
+  --van-radio-checked-icon-color: var(--primary);
+  --van-radio-checked-background: transparent;
+
+  /* Tag */
+  --van-tag-medium-padding: 4px 8px;
+  --van-tag-border-radius: var(--radius-sm);
+  --van-tag-primary-background: var(--primary-light);
+  --van-tag-primary-text-color: var(--primary-dark);
+
+  /* Toast */
+  --van-toast-background: rgba(0, 0, 0, 0.7);
+  --van-toast-text-color: #ffffff;
+
+  /* Tabbar */
+  --van-tabbar-height: 64px;
+
+  /* 字号 */
+  --van-font-size-xs: 12px;
+  --van-font-size-sm: 14px;
+  --van-font-size-md: 16px;
+  --van-font-size-lg: 18px;
+  --van-font-size-xl: 20px;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 选中颜色 */
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* App 容器 */
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 通用页面容器 */
+.page {
+  min-height: 100vh;
+  padding-top: 56px;
+  padding-bottom: 80px;
+}
+
+/* Vant 组件修正 */
+.van-button {
+  font-weight: 600;
+}
+.van-cell {
+  background: var(--surface);
+}
+.van-cell-group {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.van-tag {
+  font-weight: 500;
+}
+.van-loading {
+  --van-loading-spinner-color: var(--primary);
+}
+.van-toast {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  background: rgba(0, 0, 0, 0.72) !important;
+  color: #ffffff !important;
+}
+.van-toast .van-toast__text {
+  color: #ffffff !important;
+}
+.van-dialog {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.van-popup {
+  background: var(--surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.van-picker {
+  background: var(--surface);
+}
+
+/* 工具类 */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-4 { gap: 4px; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.mt-4 { margin-top: 4px; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-4 { margin-bottom: 4px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.ml-4 { margin-left: 4px; }
+.ml-8 { margin-left: 8px; }
+.mr-4 { margin-right: 4px; }
+.mr-8 { margin-right: 8px; }
+.px-16 { padding-left: 16px; padding-right: 16px; }
+.py-8 { padding-top: 8px; padding-bottom: 8px; }
+.py-16 { padding-top: 16px; padding-bottom: 16px; }
+
+/* 低动作模式 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 通用：表单内提示条（替代 showToast，避免浮层遮挡产生"白框"观感） */
+.auth-tip {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  margin-bottom: 4px;
+}
+.auth-tip--warn {
+  background: #fff4e5;
+  color: #9c5a00;
+  border: 1px solid #ffd591;
+}

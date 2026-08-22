@@ -1,0 +1,43 @@
+# =====================================================================================
+# application-dev.yml.example - 开发环境配置模板（提交到仓库，新同学复制改名即用）
+#
+# 用法：
+#   1. 在当前目录（backend-java/src/main/resources/）执行：
+#      copy  application-dev.yml.example  application-dev.yml
+#   2. 打开 application-dev.yml，按注释把三个 Key 粘贴进去
+#   3. 启动 Spring Boot 即可（application.yml 默认 spring.profiles.active=dev，会自动加载它）
+#
+# ⚠️ application-dev.yml 已被 .gitignore 忽略，请放心写真实 Key，绝对不会提交。
+# =====================================================================================
+
+app:
+  deepseek:
+    api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxx        # 替换：https://platform.deepseek.com
+    base-url: https://api.deepseek.com
+    model: deepseek-chat
+
+  web-search:
+    enable: false
+
+  dashscope:
+    api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxx        # 替换：https://dashscope.aliyun.com（国内百炼）
+    embedding-model: text-embedding-v4
+    base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    image-model: wanx-v1
+    image-api-key:                              # 可选：文生图单独 Key，不填复用上面的
+    image-base-url:
+
+  knowledge:
+    upload-dir: ./data/uploads
+    max-documents-per-user: 10
+    max-file-size-mb: 10
+
+  jwt:
+    secret: change_me_to_a_long_random_string_of_32_chars_or_more   # 替换：任意 32+ 位乱码
+    expire-minutes: 43200
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/zayne_ai_learn
+    username: zayne_ai_learn
+    password: 123456

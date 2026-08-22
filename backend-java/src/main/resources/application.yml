@@ -1,0 +1,135 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: ai-learn-backend
+  profiles:
+    active: dev
+  web:
+    resources:
+      add-mappings: false
+  mvc:
+    throw-exception-if-no-handler-found: true
+  # ★ 建表和字段变更统一由 Flyway（db/migration/Vxxx.sql）管理，不再用 spring.sql.init 自动跑 schema.sql。
+  # 原因：CREATE TABLE IF NOT EXISTS 只能建表，不能 ALTER 加字段 / 改类型；
+  # 合作开发时，同事 pull 代码后 Flyway 会自动按顺序执行未跑过的迁移，无需手动同步。
+  sql:
+    init:
+      mode: never
+  datasource:
+    # 数据库配置（已配置 Docker pgvector 容器 zayne-postgres）
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:zayne_ai_learn}
+    username: ${DB_USER:zayne_ai_learn}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: org.postgresql.Driver
+  # LangChain4j OpenAI 配置（DeepSeek 兼容 OpenAI 接口）
+  langchain4j:
+    open-ai:
+      chat-model:
+        api-key: ${DEEPSEEK_API_KEY:}
+        base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+        model-name: ${DEEPSEEK_MODEL:deepseek-chat}
+  jpa:
+    hibernate:
+      ddl-auto: none  # 用 Flyway 管理 schema（含 pgvector 类型 + 业务字段变更）
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  # 全局 snake_case：保证 JSON 字段与前端 api.ts 完全一致（如 total_xp、avatar_url）
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  # ============ Flyway 数据库迁移（合作开发必看）============
+  # 工作方式：
+  #   1. 所有 DDL（建表、加字段、改字段）写在 backend-java/src/main/resources/db/migration/
+  #      文件命名严格遵守 V{版本号}__{英文描述}.sql （两个下划线！）
+  #      例如：V2__add_level_and_rank_to_users.sql
+  #   2. Spring Boot 启动时 Flyway 自动对比「数据库里 flyway_schema_history 表记录的已执行版本」
+  #      和 classpath 里的迁移文件，缺哪个版本就按顺序执行哪个（幂等，绝不会重复执行）
+  #   3. baselineOnMigrate=true：保证老数据库（已经通过旧的 schema.sql 建过 6 张表的同学）
+  #      第一次启 Flyway 时会自动插一条 baseline = V1 的记录，然后跳过 V1 只跑 V2+。
+  #      全新同学的空数据库会正常执行 V1 建 6 张表。不用我们手动区分新旧环境。
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baselineOnMigrate: true
+    baselineVersion: 1
+    baselineDescription: "init schema via old schema.sql"
+    encoding: UTF-8
+    validateOnMigrate: true
+    cleanDisabled: true
+
+# ============ 应用业务配置 ============
+# 所有密钥都建议通过环境变量或 .env 文件注入，绝对不要把真实 Key 直接写进 application.yml 后提交到 GitHub！
+# 本地快速体验可复制 backend-java/.env.example 为 backend-java/.env 后填入自己的 Key。
+app:
+  # DeepSeek 大模型（出题/复盘报告。申请 https://platform.deepseek.com）
+  deepseek:
+    api-key: ${DEEPSEEK_API_KEY:}
+    base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+    model: ${DEEPSEEK_MODEL:deepseek-chat}
+  # 联网搜索（走阿里云百炼搜索，国内直连）
+  web-search:
+    enable: ${ENABLE_WEB_SEARCH:false}
+    timeout-seconds: 120
+  # 阿里云百炼（Embedding/RAG知识库/AI配图。申请 https://dashscope.aliyun.com）
+  dashscope:
+    api-key: ${DASHSCOPE_API_KEY:}
+    embedding-model: ${DASHSCOPE_EMBEDDING_MODEL:text-embedding-v4}
+    base-url: ${DASHSCOPE_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    image-model: ${DASHSCOPE_IMAGE_MODEL:wanx-v1}
+    # 文生图专属 Key（可选，不填复用上面的 api-key）
+    image-api-key: ${DASHSCOPE_IMAGE_API_KEY:}
+    image-base-url: ${DASHSCOPE_IMAGE_BASE_URL:}
+  # 知识库 RAG
+  knowledge:
+    upload-dir: ${KB_UPLOAD_DIR:./data/uploads}
+    max-documents-per-user: 10
+    max-file-size-mb: 10
+    chunk-size: 1000
+    chunk-overlap: 150
+    retrieve-top-k: 4
+  # JWT（登录鉴权密钥。生产环境务必改成你自己的一长串随机字符！）
+  jwt:
+    secret: ${JWT_SECRET:}
+    expire-minutes: 43200  # 30 天
+
+# ============ LangChain4j 配置 ============
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+      api-key: ${DEEPSEEK_API_KEY:}
+      model-name: ${DEEPSEEK_MODEL:deepseek-chat}
+      temperature: 0.4
+      max-tokens: 4096
+      timeout: PT60s
+      log-requests: false
+      log-responses: false
+
+# ============ 日志 ============
+logging:
+  level:
+    root: INFO
+    com.zayne.ailearn: INFO
+    org.hibernate.SQL: WARN
+
+# ============ Swagger / OpenAPI ============
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method

@@ -1,0 +1,32 @@
+# ========== OS ==========
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ========== IDE ==========
+.idea/
+.vscode/
+*.iml
+
+# ========== 日志 ==========
+*.log
+logs/
+
+# ========== 环境变量 & 隐私 ==========
+.env
+.env.*
+!.env.example
+backend-java/src/main/resources/application-dev.yml
+
+# ========== 后端 Java ==========
+backend-java/target/
+backend-java/data/
+backend-java/logs/
+
+# ========== 前端 ==========
+frontend-web/node_modules/
+frontend-web/dist/
+
+# ========== 上传文件 & 本地数据 ==========
+data/
+uploads/

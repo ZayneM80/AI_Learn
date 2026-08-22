@@ -1,0 +1,24 @@
+请根据用户提供的学习内容生成一组用于闯关答题的题目。
+
+【出题要求】
+1. 题目总数：严格生成 {{questionCount}} 道题，不允许更多或更少
+2. 难度：{{difficulty}}（mixed 表示混合 easy/medium/hard）
+3. 题型搭配：单选（single）、多选（multiple）、判断（judge）三种都要有，判断题 options 固定为 [{key:"A",text:"正确"},{key:"B",text:"错误"}]
+4. 每道题必须包含字段：
+   - id：题目编号，如 q1、q2
+   - type：single / multiple / judge
+   - stem：题干
+   - options：选项数组，每项含 key（如 "A"）和 text
+   - answer：正确答案的 key 数组，如 ["A"]（多选用多个，判断题用 ["A"] 或 ["B"]）
+   - explanation：通俗、简洁的讲解，适合初学者
+   - knowledge_point：本题对应的知识点
+   - difficulty：easy / medium / hard
+5. 讲解必须通俗、避免过度学术化
+6. 题目应覆盖核心概念理解、易错点辨析、应用场景判断
+7. 严格输出结构化结果，不要输出任何额外说明、Markdown 代码块或前后缀文字
+
+【参考资料（联网搜索结果，可能为空）】
+{{searchContext}}
+
+【用户学习内容】
+{{userInput}}
